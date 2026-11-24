@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f0f4f9;
+            color: #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 100%;
+            height: 3px;
+            background-color: #f7b731;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: #666;
+        }
+
+        .header-icons .material-icons {
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .page-title {
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-item {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: #e3eaf2;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f0f4f9;
+        }
+
+        .sidebar-item.active {
+            background-color: #ffc107;
+            font-weight: 500;
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .financial-details-card {
+            background-color: #e3eaf2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .financial-details-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .financial-details-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 0;
+        }
+
+        .form-section {
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+
+        .form-heading {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .form-group.inline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            background-color: #e3eaf2;
+            font-size: 14px;
+            color: #333;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .update-button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .update-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="content-wrapper">
+
+            <section class="content-section">
+                <h3>Financial Details</h3>
+                <div class="financial-details-card">
+                    <h4>100013455451 | John Doe</h4>
+                    <p>CBE | Savings Account</p>
+                </div>
+                <div class="financial-details-card">
+                    <h4>100055563301 | Doe Johnn</h4>
+                    <p>Awash Bank | Savings Account</p>
+                </div>
+
+                <div class="form-section">
+                    <form>
+                        <div class="form-group">
+                            <label for="bank-name">Bank Name</label>
+                            <input type="text" id="bank-name" class="form-input" value="CBE" readonly>
+                        </div>
+                        <div class="form-group inline">
+                            <div>
+                                <label for="account-no">Account No</label>
+                                <input type="text" id="account-no" class="form-input" value="100013455451" readonly>
+                            </div>
+                            <div>
+                                <label for="account-name">Account Name</label>
+                                <input type="text" id="account-name" class="form-input" value="Natnael melaku" readonly>
+                            </div>
+                        </div>
+                        <button type="submit" class="update-button">Update Account Details</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

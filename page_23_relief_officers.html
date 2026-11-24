@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5Leave Management - Relief Officers</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Reset and Font */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 60px;
+            background-color: #fff;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar-icon {
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        /* Top Navigation Bar */
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f0f2f5;
+            border-radius: 8px;
+            padding: 5px 15px;
+            width: 50%;
+        }
+
+        .search-dropdown select {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: #555;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding-right: 10px;
+            border-right: 1px solid #ccc;
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            flex-grow: 1;
+            padding: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-bar i {
+            color: #888;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header i {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        /* Tab Buttons */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn.active {
+            background-color: #ffc107;
+            color: #1a2240;
+        }
+
+        /* Content Panels */
+        .content-panels {
+            display: flex;
+            gap: 20px;
+        }
+
+        .panel {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex: 1;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Form Styling */
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex-grow: 1;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .create-btn {
+            background-color: #28a745;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .actions-btn {
+            background-color: #3b5998;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="main-content">
+            <header class="header">
+                <div class="menu-icon"><i class="fas fa-bars"></i></div>
+                <div class="search-bar">
+                    <div class="search-dropdown">
+                        <select>
+                            <option>All Candidates</option>
+                        </select>
+                    </div>
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-icons">
+                    <span class="notification-icon"><i class="fas fa-bell"></i></span>
+                    <i class="fas fa-wrench"></i>
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <div class="dashboard-header">
+                <i class="fas fa-book-open"></i>
+                <h1>Leave Management</h1>
+            </div>
+            <div class="tab-buttons">
+                <a href="page_23.html" class="tab-btn">Leave Settings</a>
+                <a href="page_22.html" class="tab-btn">Leave Recall</a>
+                <a href="page_21.html" class="tab-btn">Leave History</a>
+                <button class="tab-btn active">Relief Officers</button>
+            </div>
+
+            <div class="table-header-controls"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Relief Officers Management</h3>
+                <button class="action-btn" style="background-color: #28a745; color: white;">
+                    <i class="fas fa-plus"></i> Assign Relief Officer
+                </button>
+            </div>
+
+            <table class="leave-table relief-officers-table">
+                <thead>
+                    <tr>
+                        <th>Employee on Leave (Name)</th>
+                        <th>Department</th>
+                        <th>Relief Officer (Name)</th>
+                        <th>Relief Officer (Position)</th>
+                        <th>Status</th>
+                        <th>Date Assigned</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>aman bey</td>
+                        <td>Sales and Marketing</td>
+                        <td>feven tesfaye</td>
+                        <td>Senior Analyst</td>
+                        <td><span style="color: #28a745; font-weight: 600;">Active</span></td>
+                        <td>01/01/2024</td>
+                        <td>
+                            <button class="action-btn-dropdown">Actions <i class="fas fa-chevron-down"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>yanet tesfaye</td>
+                        <td>Human Resources</td>
+                        <td>aebeb geechu</td>
+                        <td>HR Coordinator</td>
+                        <td><span style="color: #6c757d; font-weight: 600;">Inactive</span></td>
+                        <td>15/11/2023</td>
+                        <td>
+                            <button class="action-btn-dropdown">Actions <i class="fas fa-chevron-down"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+</body>
+
+</html>

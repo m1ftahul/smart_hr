@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>New Employee Registration (HR)</title>
+    <style>
+        body {
+            /* Lighter, softer background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            background-color: #e9ecef;
+            /* Light gray-blue background */
+            display: flex;
+            /* Use flexbox to center content */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            max-width: 450px;
+            width: 100%;
+            /* Ensure it takes full width up to max-width */
+            margin: auto;
+            background: #ffffff;
+            /* Pure white background for contrast */
+            padding: 30px;
+            /* Reduced padding from 150px to 30px for better fit */
+            border-radius: 12px;
+            /* More rounded corners */
+            /* More pronounced but softer shadow */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
+            /* Subtle border */
+        }
+
+        h2 {
+            /* Teal color for a modern look */
+            color: #00796b;
+            text-align: center;
+            margin-bottom: 30px;
+            /* More space below the title */
+            font-weight: 600;
+            /* Slightly bolder font */
+            letter-spacing: 0.5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            /* Increased space above the label */
+            font-weight: 600;
+            /* Bolder label text */
+            color: #495057;
+            /* Darker text for better readability */
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            /* Increased padding inside inputs */
+            margin-top: 8px;
+            /* Slightly more space below the label */
+            border: 2px solid #ced4da;
+            /* Thicker, light border */
+            border-radius: 6px;
+            /* Slightly more rounded inputs */
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            /* Smooth transition for focus effect */
+        }
+
+        /* Add a focus state for better user feedback */
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #00796b;
+            /* Highlight border on focus */
+            box-shadow: 0 0 0 0.2rem rgba(0, 121, 107, 0.25);
+            /* Subtle shadow on focus */
+            outline: none;
+            /* Remove default focus outline */
+        }
+
+        button {
+            /* Gradient background for a modern button */
+            background-image: linear-gradient(to right, #007bff, #0056b3);
+            color: white;
+            padding: 15px 20px;
+            /* Larger button */
+            border: none;
+            border-radius: 8px;
+            /* More rounded button */
+            cursor: pointer;
+            margin-top: 30px;
+            /* Increased space above the button */
+            width: 100%;
+            font-size: 18px;
+            /* Larger font size */
+            font-weight: bold;
+            text-transform: uppercase;
+            /* Uppercase text */
+            transition: background-image 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+            /* Button shadow */
+        }
+
+        /* Add a hover effect for interactivity */
+        button:hover {
+            background-image: linear-gradient(to right, #0056b3, #007bff);
+            /* Subtle change in gradient on hover */
+            transform: translateY(-2px);
+            /* Slight lift effect */
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Ensure the button stays responsive and the text is readable */
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>New Employee Account Registration</h2>
+        <form action="hr_process_registration.php" method="POST">
+            <label for="employee_id">Employee ID:</label>
+            <input type="text" id="employee_id" name="employee_id" required oninput="this.value = this.value.toUpperCase()">
+
+            <label for="full_name">Full Name:</label>
+            <input type="text" id="full_name" name="full_name" required oninput="this.value = this.value.toUpperCase()">
+
+            <label for="password">Initial Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Register Employee</button>
+        </form>
+    </div>
+</body>
+
+</html>

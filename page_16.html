@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f0f4f9;
+            color: #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 100%;
+            height: 3px;
+            background-color: #f7b731;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: #666;
+        }
+
+        .header-icons .material-icons {
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .page-title {
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-item {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: #e3eaf2;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f0f4f9;
+        }
+
+        .sidebar-item.active {
+            background-color: #ffc107;
+            font-weight: 500;
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .job-details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .job-details-row {
+            display: flex;
+            justify-content: space-around;
+            /* Updated */
+        }
+
+        .job-details-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Center the content */
+        }
+
+        .job-details-col.wide {
+            flex: 2;
+        }
+
+        .details-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 5px;
+            text-align: center;
+            /* Ensure label is centered */
+        }
+
+        .details-value {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            text-align: center;
+            /* Ensure value is centered */
+        }
+
+        .document-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .upload-button,
+        .view-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .upload-button {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        .upload-button:hover {
+            background-color: #218838;
+        }
+
+        .view-button {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+
+        .view-button:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="content-wrapper">
+            <section class="content-section">
+                <h3>View Job Details</h3>
+                <div class="job-details-section">
+                    <div class="job-details-row">
+                        <div class="job-details-col">
+                            <div class="details-label">Job Role</div>
+                            <div class="details-value">UI UX Designer</div>
+                        </div>
+                        <div class="job-details-col">
+                            <div class="details-label">Department</div>
+                            <div class="details-value">Design & Marketing</div>
+                        </div>
+                        <div class="job-details-col">
+                            <div class="details-label">Line Manager</div>
+                            <div class="details-value">Mr Domino's Pizza</div>
+                        </div>
+                    </div>
+                    <div class="job-details-row">
+                        <div class="job-details-col wide">
+                            <div class="details-label">Job Description</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="document-buttons">
+                    <button class="upload-button">Upload Documents</button>
+                    <button class="view-button">View Documents</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

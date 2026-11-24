@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Gaji Pintar (Smart HR Payroll)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base Styles (Dikekalkan) */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e0e7ff 100%);
+            margin: 0;
+            padding-top: 80px;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* --- NEON GLOW & PULSATING SHADOW (Dari jawapan sebelumnya) --- */
+        @keyframes neon-glow {
+            0% {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #007bff, 0 0 20px #007bff, 0 0 25px #007bff;
+            }
+
+            50% {
+                text-shadow: 0 0 8px #fff, 0 0 15px #fff, 0 0 25px #1e90ff, 0 0 35px #1e90ff, 0 0 45px #1e90ff;
+            }
+
+            100% {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #007bff, 0 0 20px #007bff, 0 0 25px #007bff;
+            }
+        }
+
+        @keyframes pulse-shadow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 123, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+
+        .neon-text {
+            color: #e0f0ff;
+            font-weight: 800;
+            animation: none;
+            /* Matikan animasi glow pada h1, pindahkan ke span */
+            display: inline-block;
+            /* Penting untuk kesan melambai */
+        }
+
+        .pulsating-container {
+            padding: 15px;
+            border-radius: 10px;
+            animation: pulse-shadow 2.5s infinite;
+        }
+
+        /* --- EFEK BARU: WAIVING TEXT (TEKS MELAMBAI) --- */
+
+        /* Keyframes untuk pergerakan melambai */
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+                /* Gerak ke atas 8px */
+            }
+        }
+
+        /* Gaya untuk setiap huruf */
+        .wave-text span {
+            display: inline-block;
+            /* Penting agar setiap huruf boleh digerakkan secara berasingan */
+            animation: wave 1.5s ease-in-out infinite;
+            /* Aplikasi animasi wave */
+            /* Warisan kesan neon-glow untuk setiap huruf */
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #007bff;
+        }
+
+        /* Penundaan (delay) untuk setiap huruf agar nampak seperti gelombang */
+        /* Anda boleh tambah lebih banyak delay jika tajuk anda lebih panjang */
+        .wave-text span:nth-child(1) {
+            animation-delay: 0.0s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(2) {
+            animation-delay: 0.1s;
+            color: #007bff;
+        }
+
+        .wave-text span:nth-child(3) {
+            animation-delay: 0.2s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(4) {
+            animation-delay: 0.3s;
+            color: #007bff;
+        }
+
+        .wave-text span:nth-child(5) {
+            animation-delay: 0.4s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(6) {
+            animation-delay: 0.5s;
+            color: #007bff;
+        }
+
+        .wave-text span:nth-child(7) {
+            animation-delay: 0.6s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(8) {
+            animation-delay: 0.7s;
+            color: #007bff;
+        }
+
+        .wave-text span:nth-child(9) {
+            animation-delay: 0.8s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(10) {
+            animation-delay: 0.9s;
+            color: #007bff;
+        }
+
+        /* Ulangi corak warna untuk huruf seterusnya jika ada */
+        .wave-text span:nth-child(11) {
+            animation-delay: 1.0s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(12) {
+            animation-delay: 1.1s;
+            color: #007bff;
+        }
+
+        .wave-text span:nth-child(13) {
+            animation-delay: 1.2s;
+            color: #1e90ff;
+        }
+
+        .wave-text span:nth-child(14) {
+            animation-delay: 1.3s;
+            color: #007bff;
+        }
+
+        /* ... dan seterusnya jika anda menyertakan 'Payroll System' */
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center font-sans p-4">
+
+    <main class="w-full max-w-6xl mx-auto mt-80 px-4">
+        <header class="text-center mb-12 animate-fade-in pulsating-container">
+            <h1 class="text-6xl font-extrabold mb-3 wave-text">
+                <span class="neon-text">S</span>
+                <span class="neon-text">m</span>
+                <span class="neon-text">a</span>
+                <span class="neon-text">r</span>
+                <span class="neon-text">t</span>
+                <span class="neon-text" style="margin-right: 15px;">&nbsp;</span>
+                <span class="neon-text">H</span>
+                <span class="neon-text">R</span>
+                <span class="neon-text" style="margin-right: 20px;">&nbsp;</span>
+                <span class="text-darkblue">P</span>
+                <span class="text-darkblue">a</span>
+                <span class="text-darkblue">y</span>
+                <span class="text-darkblue">r</span>
+                <span class="text-darkblue">o</span>
+                <span class="text-darkblue">l</span>
+                <span class="text-darkblue">l</span>
+                <span class="text-darkblue" style="margin-right: 15px;">&nbsp;</span>
+                <span class="text-darkblue">S</span>
+                <span class="text-darkblue">y</span>
+                <span class="text-darkblue">s</span>
+                <span class="text-darkblue">t</span>
+                <span class="text-darkblue">e</span>
+                <span class="text-darkblue">m</span>
+            </h1>
+            <p class="text-xl text-gray-700 font-light">The Latest Digital Payroll System for Efficient Human Resource
+                Management.</p>
+        </header>
+    </main>
+
+    <footer class="mt-16 py-4 w-full bg-white shadow-inner text-center text-gray-500 text-sm fixed bottom-0 left-0">
+        <p>&copy;
+            <?php echo date('Y'); ?> SmartHR AI System. Hak Cipta Terpelihara.
+        </p>
+    </footer>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#007bff',
+                        'secondary': '#28a745',
+                        'accent': '#e6f7ff',
+                        'darkblue': '#0056b3',
+                        'warning': '#ffc107',
+                        'danger': '#dc3545',
+                        'neon-blue': '#1e90ff',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

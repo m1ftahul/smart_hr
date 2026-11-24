@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1Employee Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #1e2025;
+            --light-bg: #f0f2f5;
+            --sidebar-color: #2c2f35;
+            --active-yellow: #fbbc05;
+            --blue-text: #5c6bc0;
+            --light-text: #aeb5c2;
+            --white-text: #ffffff;
+            --red-btn: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+        }
+
+        .main-content-standalone {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f0f2f5;
+            border-radius: 8px;
+            padding: 5px 15px;
+            width: 50%;
+        }
+
+        .search-dropdown select {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: #555;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding-right: 10px;
+            border-right: 1px solid #ccc;
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            flex-grow: 1;
+            padding: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-bar i {
+            color: #888;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            margin-left: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 30px;
+        }
+
+        .content-section h2 {
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+        }
+
+        .content-view.hidden {
+            display: none;
+        }
+
+        .table-header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header-controls h3 {
+            color: var(--dark-bg);
+        }
+
+        .table-actions-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background-color: var(--white-text);
+            color: #888;
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .export-btn {
+            background-color: #28a745;
+            color: var(--white-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-container {
+            background-color: var(--white-text);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .dropdown-container {
+            position: relative;
+        }
+
+        .table-action-btn {
+            background-color: var(--blue-text);
+            color: var(--white-text);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white-text);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            min-width: 150px;
+            z-index: 10;
+            padding: 5px 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f0f2f5;
+        }
+
+        .dropdown-menu.hidden {
+            display: none;
+        }
+
+        .leave-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            background-color: var(--white-text);
+            color: var(--blue-text);
+            border: 1px solid #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .action-btn.active {
+            background-color: var(--blue-text);
+            color: var(--white-text);
+            border-color: var(--blue-text);
+        }
+
+        .action-btn:hover {
+            background-color: var(--blue-text);
+            color: var(--white-text);
+        }
+
+        .recall-btn {
+            background-color: var(--red-btn);
+            color: var(--white-text);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .recall-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Modal Pop-up Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--white-text);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .modal-header i {
+            font-size: 30px;
+            color: var(--blue-text);
+            background-color: #e3e8f1;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .modal-header h3 {
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modal-content p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: var(--dark-bg);
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .form-group input[readonly] {
+            background-color: #eee;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-submit-btn,
+        .modal-cancel-btn {
+            padding: 12px 25px;
+            border: 2px solid;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .modal-submit-btn {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+
+        .modal-submit-btn:hover {
+            background-color: #218838;
+        }
+
+        .modal-cancel-btn {
+            background-color: white;
+            border-color: var(--red-btn);
+            color: var(--red-btn);
+        }
+
+        .modal-cancel-btn:hover {
+            background-color: #f8d7da;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-content-standalone">
+        <header class="header">
+            <div class="menu-icon"><i class="fas fa-bars"></i></div>
+            <div class="search-bar">
+                <div class="search-dropdown">
+                    <select>
+                        <option>All Candidates</option>
+                    </select>
+                </div>
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="header-icons">
+                <span class="notification-icon"><i class="fas fa-bell"></i></span>
+                <i class="fas fa-wrench"></i>
+                <i class="fas fa-envelope"></i>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <div id="employee-management-content" class="content-section content-view">
+            <h2>Dashboard / Employee Management</h2>
+            <div class="table-header-controls">
+                <h3>Employee Management</h3>
+                <div class="table-actions-buttons">
+                    <button class="icon-btn"><i class="fas fa-filter"></i></button>
+                    <button class="export-btn"><i class="fas fa-file-export"></i>Export</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name(s)</th>
+                            <th>Dept</th>
+                            <th>Job Title</th>
+                            <th>Start Date</th>
+                            <th>Category</th>
+                            <th>Gender</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>yeabsire abebe</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Female</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="page_10.html">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>feven tesfaye</td>
+                            <td>IT</td>
+                            <td>Backend Engineer</td>
+                            <td>28/04/2022</td>
+                            <td>Remote</td>
+                            <td>Female</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>AMANUEL BEYENE</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Male</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>tedla atalay</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Male</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>redwan husein</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Male</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>abel beyene</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Male</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>temesgen melak</td>
+                            <td>Design</td>
+                            <td>UI UX Designer</td>
+                            <td>28/04/2022</td>
+                            <td>Full time</td>
+                            <td>Male</td>
+                            <td>
+                                <div class="dropdown-container">
+                                    <button class="table-action-btn">Actions <i
+                                            class="fas fa-chevron-down"></i></button>
+                                    <div class="dropdown-menu hidden">
+                                        <a href="#">View Profile</a>
+                                        <a href="#">Edit Profile</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="leave-management-content" class="content-section content-view hidden">
+            <h2>Dashboard / Leave Management</h2>
+            <div class="leave-actions">
+                <button class="action-btn" id="leave-settings-btn">Leave Settings</button>
+                <button class="action-btn active" id="leave-recall-btn">Leave Recall</button>
+                <button class="action-btn">Leave History</button>
+                <button class="action-btn">Relief Officers</button>
+            </div>
+
+            <h3>Ongoing Leave Applications</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name(s)</th>
+                            <th>Duration(s)</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Type</th>
+                            <th>Reason(s)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>aebeb geechu</td>
+                            <td>5</td>
+                            <td>22/04/2022</td>
+                            <td>28/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>aman bey</td>
+                            <td>7</td>
+                            <td>22/04/2022</td>
+                            <td>30/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>feven tesfaye</td>
+                            <td>7</td>
+                            <td>22/04/2022</td>
+                            <td>28/06/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>yanet tesfaye</td>
+                            <td>5</td>
+                            <td>22/04/2022</td>
+                            <td>28/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>beti woloe</td>
+                            <td>5</td>
+                            <td>22/04/2022</td>
+                            <td>28/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>dawit int</td>
+                            <td>5</td>
+                            <td>22/04/2022</td>
+                            <td>28/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                        <tr>
+                            <td>gellia oges</td>
+                            <td>5</td>
+                            <td>22/04/2022</td>
+                            <td>28/04/2022</td>
+                            <td>Casual</td>
+                            <td>Personal</td>
+                            <td><button class="recall-btn">Recall</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="leave-recall-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-phone-slash"></i>
+                <h3>Leave Recall</h3>
+            </div>
+            <p>Fill in the required details to recall this employee</p>
+            <div class="form-group">
+                <label for="employee-name">Employee Name</label>
+                <input type="text" id="employee-name" value="aman bey" readonly>
+            </div>
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" value="Sales and Marketing" readonly>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="start-date">Start Date</label>
+                    <input type="date" id="start-date" value="2022-04-22" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="end-date">End Date</label>
+                    <input type="date" id="end-date" value="2022-04-27" readonly>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="days-remaining">Days Remaining</label>
+                    <input type="number" id="days-remaining" value="3" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="new-resumption-date">New Resumption Date</label>
+                    <input type="date" id="new-resumption-date">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="relief-officer">Relief Officer(s)</label>
+                <input type="text" id="relief-officer" value="HR bethel" readonly>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-submit-btn">Initiate Recall</button>
+                <button class="modal-cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>document.addEventListener('DOMContentLoaded', () => {
+            // Main content views (no longer toggled by sidebar)
+            const employeeManagementContent = document.getElementById('employee-management-content');
+            const leaveManagementContent = document.getElementById('leave-management-content');
+
+            // Leave Management action buttons
+            const leaveSettingsBtn = document.getElementById('leave-settings-btn');
+            const leaveRecallBtn = document.getElementById('leave-recall-btn');
+
+            // Dropdown menus for table actions
+            const actionDropdowns = document.querySelectorAll('.dropdown-container');
+
+            // Modal elements for "Leave Recall"
+            const recallButtons = document.querySelectorAll('.recall-btn');
+            const modal = document.getElementById('leave-recall-modal');
+            const closeBtn = document.querySelector('.close-btn');
+            const cancelBtn = document.querySelector('.modal-cancel-btn');
+
+            // Function to switch between main content views
+            // This function is still useful for the sub-tabs within the main content
+            const switchMainView = (view) => {
+                // Hide all views
+                employeeManagementContent.classList.add('hidden');
+                leaveManagementContent.classList.add('hidden');
+
+                // Show the selected view
+                if (view === 'employee') {
+                    employeeManagementContent.classList.remove('hidden');
+                } else if (view === 'leave') {
+                    leaveManagementContent.classList.remove('hidden');
+                }
+            };
+
+            // Function to handle "Leave Management" sub-tabs
+            const switchLeaveView = (targetBtn) => {
+                // Remove active class from all leave action buttons
+                const leaveActionButtons = document.querySelectorAll('.leave-actions .action-btn');
+                leaveActionButtons.forEach(btn => btn.classList.remove('active'));
+
+                // Add active class to the clicked button
+                targetBtn.classList.add('active');
+            };
+
+            // Event listeners for "Leave Management" sub-tabs
+            leaveSettingsBtn.addEventListener('click', () => switchLeaveView(leaveSettingsBtn));
+            leaveRecallBtn.addEventListener('click', () => switchLeaveView(leaveRecallBtn));
+
+            // Dropdown menu functionality
+            actionDropdowns.forEach(container => {
+                const button = container.querySelector('.table-action-btn');
+                const menu = container.querySelector('.dropdown-menu');
+
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    // Close other open dropdowns
+                    actionDropdowns.forEach(otherContainer => {
+                        if (otherContainer !== container) {
+                            otherContainer.querySelector('.dropdown-menu').classList.add('hidden');
+                        }
+                    });
+                    // Toggle the current dropdown
+                    menu.classList.toggle('hidden');
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            window.addEventListener('click', () => {
+                actionDropdowns.forEach(container => {
+                    container.querySelector('.dropdown-menu').classList.add('hidden');
+                });
+            });
+
+            // Modal functionality for "Leave Recall"
+            const showModal = () => {
+                modal.style.display = 'flex';
+            };
+
+            const hideModal = () => {
+                modal.style.display = 'none';
+            };
+
+            recallButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    // Get data from the table row
+                    const row = event.target.closest('tr');
+                    const name = row.cells[0].textContent;
+                    const startDate = row.cells[2].textContent;
+                    const endDate = row.cells[3].textContent;
+
+                    // Populate the modal fields dynamically
+                    document.getElementById('employee-name').value = name;
+                    document.getElementById('start-date').value = formatDateForInput(startDate);
+                    document.getElementById('end-date').value = formatDateForInput(endDate);
+
+                    // Placeholder values
+                    document.getElementById('department').value = "IT";
+                    document.getElementById('relief-officer').value = "Jane Doe";
+
+                    // Calculate days remaining
+                    const end = new Date(formatDateForInput(endDate));
+                    const today = new Date();
+                    const timeDifference = end.getTime() - today.getTime();
+                    const daysRemaining = Math.max(0, Math.ceil(timeDifference / (1000 * 60 * 60 * 24)));
+                    document.getElementById('days-remaining').value = daysRemaining;
+
+                    showModal();
+                });
+            });
+
+            // Helper function to format date from 'dd/mm/yyyy' to 'yyyy-mm-dd' for input fields
+            function formatDateForInput(dateStr) {
+                const [day, month, year] = dateStr.split('/');
+                return `${year}-${month}-${day}`;
+            }
+
+            closeBtn.addEventListener('click', hideModal);
+            cancelBtn.addEventListener('click', hideModal);
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    hideModal();
+                }
+            });
+
+            // Set initial view to "Employee Management"
+            switchMainView('employee');
+        });</script>
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Payslip Data Entry Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        /*Header CSS (REMAINS THE SAME) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: none;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 100%;
+            height: 6px;
+            background-color: #f7b731;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: #666;
+        }
+
+        .header-icons .fa-solid,
+        .header-icons .material-icons {
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .form-container {
+            margin-top: 100px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .section-header {
+            background-color: #eee;
+            padding: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        /* Style for automatically calculated inputs */
+        input[readonly] {
+            background-color: #f0f0ff;
+            /* Background color to indicate it's automatic */
+            color: #0056b3;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Payslip Data Entry (Month: July 2025)</h2>
+
+        <form action="process_payroll.php" method="POST" id="payrollForm" onsubmit="showSuccessAlert(event)">
+
+            <div class="section-header">1. Basic Information</div>
+            <label for="employee_id">Employee ID:</label>
+            <input type="text" id="employee_id" name="employee_id" placeholder="INDRA0234" required oninput="this.value = this.value.toUpperCase()">
+
+            <label for="full_name">Full Name:</label>
+            <input type="text" id="full_name" name="full_name" placeholder="JIWA INDRA" required oninput="this.value = this.value.toUpperCase()">
+
+            <label for="pay_period_month">Pay Month:</label>
+            <input type="text" id="pay_period_month" name="pay_period_month" placeholder="July 2025" required>
+
+            <label for="pay_date">Payment Date:</label>
+            <input type="date" id="pay_date" name="pay_date" placeholder="2025-07-30" required>
+
+            <div class="section-header">2. Earnings (Basic Salary & Allowances)</div>
+            <label for="basic_salary">Basic Salary (RM):</label>
+            <input type="number" step="0.01" id="basic_salary" name="basic_salary" placeholder="1700.00" oninput="calculatePay()" required>
+
+            <label for="allowances_total">Total Allowances (RM):</label>
+            <input type="number" step="0.01" id="allowances_total" name="allowances_total" placeholder="200.00" oninput="calculatePay()" required>
+
+            <label for="gross_pay">TOTAL GROSS PAY (RM):</label>
+            <input type="number" step="0.01" id="gross_pay" name="gross_pay" value="1900.00" readonly>
+
+
+            <div class="section-header">3. Employee Deductions</div>
+
+            <label for="deduction_epf">EPF Employee (EPF_E) (RM):</label>
+            <input type="number" step="0.01" id="deduction_epf" name="deduction_epf" value="187.00" readonly>
+
+            <label for="deduction_socso">SOCSO (Act 4) (RM):</label>
+            <input type="number" step="0.01" id="deduction_socso" name="deduction_socso" value="9.75" readonly>
+
+            <label for="deduction_eis">EIS Employee (Act 800) (RM):</label>
+            <input type="number" step="0.01" id="deduction_eis" name="deduction_eis" value="3.90" readonly>
+
+            <label for="deduction_pcb">Scheduled Tax Deduction (PCB/MTD) (RM):</label>
+            <input type="number" step="0.01" id="deduction_pcb" name="deduction_pcb" placeholder="0.00" oninput="calculatePay()">
+
+            <label for="deduction_club">Other Deduction (Sports Club) (RM):</label>
+            <input type="number" step="0.01" id="deduction_club" name="deduction_club" placeholder="10.00" oninput="calculatePay()" required>
+
+            <label for="total_deductions">TOTAL DEDUCTIONS (RM):</label>
+            <input type="number" step="0.01" id="total_deductions" name="deductions_total" value="210.65" readonly>
+
+
+            <div class="section-header">4. Employer Contributions & Net Pay</div>
+
+            <label for="contrib_epf">EPF Employer (EPF_C) (RM):</label>
+            <input type="number" step="0.01" id="contrib_epf" name="contrib_epf" value="221.00" readonly>
+
+            <label for="contrib_socso">SOCSO Employer (SOCSO_C) (RM):</label>
+            <input type="number" step="0.01" id="contrib_socso" name="contrib_socso" value="34.15" readonly>
+
+            <label for="contrib_eis">EIS Employer (Act 800) (RM):</label>
+            <input type="number" step="0.01" id="contrib_eis" name="contrib_eis" value="3.90" readonly>
+
+            <hr style="margin-top: 30px;">
+            <label for="net_pay">NET PAY (RM):</label>
+            <input type="number" step="0.01" id="net_pay" name="net_pay" value="1689.35" readonly>
+
+            <button type="submit" name="submit_payroll">Save Payroll Record</button>
+        </form>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT FUNCTION FOR PAYROLL CALCULATION ---
+
+        // FIXED RATES FROM YOUR PAYSLIP EXAMPLE
+        // We use these constants based on the structure of your provided data.
+        const EPF_RATE_E = 0.11; // 11% (Employee Contribution Rate based on Basic Salary)
+        const EPF_RATE_C = 0.13; // 13% (Employer Contribution Rate based on Basic Salary)
+
+        // Exact Statutory Figures for Gross Salary RM 1900.00 / Basic RM 1700.00 (based on official tables)
+        const SOCSO_E_FIXED = 9.75; // Employee SOCSO deduction for this salary bracket
+        const EIS_E_FIXED = 3.90; // Employee EIS deduction for this salary bracket
+        const SOCSO_C_FIXED = 34.15; // Employer SOCSO contribution for this salary bracket
+        const EIS_C_FIXED = 3.90; // Employer EIS contribution for this salary bracket
+
+
+        function calculatePay() {
+            // 1. Get Input Values
+            // Get Basic Salary and Allowances
+            const basicSalary = parseFloat(document.getElementById('basic_salary').value) || 0;
+            const allowances = parseFloat(document.getElementById('allowances_total').value) || 0;
+
+            // Manual HR Input (PCB and Other Deductions)
+            const deductionClub = parseFloat(document.getElementById('deduction_club').value) || 0;
+            const deductionPcb = parseFloat(document.getElementById('deduction_pcb').value) || 0;
+
+            // 2. Calculate Earnings
+            const grossPay = basicSalary + allowances;
+
+            // 3. Calculate Mandatory Deductions (Statutory Deductions)
+
+            // EPF: We calculate EPF based on 11% of Basic Salary to match your example (1700 * 0.11 = 187.00).
+            // Note: Actual EPF usually uses Gross Pay and fixed statutory tables, but we follow your sample logic.
+            const epfEmployee = basicSalary * EPF_RATE_E;
+            const epfEmployer = basicSalary * EPF_RATE_C;
+
+            // SOCSO & EIS: Use the fixed figures based on the statutory tables for this salary bracket.
+            const socsoEmployee = SOCSO_E_FIXED;
+            const eisEmployee = EIS_E_FIXED;
+            const socsoEmployer = SOCSO_C_FIXED;
+            const eisEmployer = EIS_C_FIXED;
+
+            // 4. Calculate Total Deductions (Statutory + Manual)
+            const totalStatutoryDeductions = epfEmployee + socsoEmployee + eisEmployee + deductionPcb;
+            const totalDeductions = totalStatutoryDeductions + deductionClub;
+
+            // 5. Calculate Net Pay
+            const netPay = grossPay - totalDeductions;
+
+
+            // 6. Display Results (Update Input Fields)
+
+            // Earnings
+            document.getElementById('gross_pay').value = grossPay.toFixed(2);
+
+            // Deductions
+            document.getElementById('deduction_epf').value = epfEmployee.toFixed(2);
+            document.getElementById('deduction_socso').value = socsoEmployee.toFixed(2);
+            document.getElementById('deduction_eis').value = eisEmployee.toFixed(2);
+            document.getElementById('total_deductions').value = totalDeductions.toFixed(2);
+
+            // Employer Contributions
+            document.getElementById('contrib_epf').value = epfEmployer.toFixed(2);
+            document.getElementById('contrib_socso').value = socsoEmployer.toFixed(2);
+            document.getElementById('contrib_eis').value = eisEmployer.toFixed(2);
+
+            // Net Pay
+            document.getElementById('net_pay').value = netPay.toFixed(2);
+        }
+
+        /**
+         * Shows a success alert and allows the form to submit.
+         * @param {Event} event - The form submission event.
+         */
+        function showSuccessAlert(event) {
+            // NOTE: In a real application, you should only show this alert 
+            // AFTER the server (process_payroll.php) successfully saves the data.
+            // For this HTML/JS demonstration, we show it on form submission.
+            
+            // Display the success message
+           alert("Payroll Record successfully registered");
+            
+            // Allow the form to continue submission to 'process_payroll.php'
+            return true;
+        }
+
+        // Run the calculation once on startup to populate all fields
+        document.addEventListener('DOMContentLoaded', calculatePay);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guarantor Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f0f4f9;
+            color: #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-link.active {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 100%;
+            height: 3px;
+            background-color: #f7b731;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: #666;
+        }
+
+        .header-icons .material-icons {
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .page-title {
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-item {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: #e3eaf2;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f0f4f9;
+        }
+
+        .sidebar-item.active {
+            background-color: #ffc107;
+            font-weight: 500;
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .guarantor-card {
+            background-color: #e3eaf2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .guarantor-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .guarantor-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        /* New CSS for the "View Guarantor Details" form */
+        .form-section {
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-heading {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            background-color: #f0f4f9;
+            font-size: 14px;
+            color: #333;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .update-button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .update-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="content-wrapper">
+            <section class="content-section">
+                <h3>Guarantor Details</h3>
+                <div class="guarantor-card">
+                    <h4>MR Natnael Dawit</h4>
+                    <p>Human resource, Abysinia bank - 090 500 500 6000</p>
+                </div>
+                <div class="guarantor-card">
+                    <h4>MR Natnael Dawit</h4>
+                    <p>Accountant, Abysinia bank - 090 500 500 6000</p>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-heading">View Guarantor Details</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="guarantor-name">Guarantor's Name</label>
+                            <input type="text" id="guarantor-name" class="form-input" value="Birhanu alemu" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="occupation">Job title / Occupation</label>
+                            <input type="text" id="occupation" class="form-input" value="Accountant" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone-no">Phone No</label>
+                            <input type="tel" id="phone-no" class="form-input" value="09345545455" readonly>
+                        </div>
+                        <button type="submit" class="update-button">Update</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

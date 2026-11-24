@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- New Header Styling (Matching the Image) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            font-size: 28px;
+            color: var(--dark-gray);
+            cursor: pointer;
+            min-width: 28px;
+        }
+
+        /* --- Search Bar Styling --- */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0;
+            flex-grow: 1;
+            max-width: 600px;
+            height: 40px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .search-dropdown {
+            background-color: var(--search-bg);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .search-dropdown select {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0 15px;
+            height: 100%;
+            line-height: 40px;
+        }
+
+        .search-input-container {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            height: 100%;
+            background-color: var(--search-bg);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            flex-grow: 1;
+            padding: 8px 10px;
+            height: 100%;
+            font-size: 14px;
+            outline: none;
+            color: var(--dark-gray);
+        }
+
+        .search-bar .search-icon {
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .search-bar .search-icon i {
+            color: var(--search-text-color);
+            font-size: 18px;
+        }
+
+        /* --- Header Icons Styling --- */
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-icons i {
+            font-size: 22px;
+            color: var(--icon-color);
+            cursor: pointer;
+        }
+
+        .header-icons .fa-user-circle {
+            font-size: 24px;
+            color: var(--icon-color);
+        }
+
+        /* Main Content and Layout */
+        .main-content {
+            padding: 20px 40px;
+        }
+
+        .page-title {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-link {
+            text-decoration: none;
+            color: #555;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-link.active {
+            background-color: #ffc107;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .sidebar-link:hover:not(.active) {
+            background-color: #f0f4f9;
+        }
+
+        /* Corrected Content Section Styles */
+        .content-section-container {
+            flex-grow: 1;
+            /* Allow the container to fill available space */
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            /* Added */
+        }
+
+        .content-section {
+            display: none;
+            /* Hide all content sections by default */
+        }
+
+        .content-section.active {
+            display: block;
+            /* Show the active content section */
+        }
+
+
+        /* Profile Card Styles (from original code) */
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-header img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .edit-icon-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #555;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .edit-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-group .label {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .detail-group .value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .job-info-row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        /*Contact Details*/
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-field-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 0px;
+        }
+
+        .form-field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-field label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-field input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #e3eaf2;
+            transition: border-color 0.2s;
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: #888;
+            background-color: #fff;
+        }
+
+        .update-button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .update-button:hover {
+            background-color: #218838;
+        }
+
+        /*Education Qualifications*/
+        .content-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .qualification-card {
+            background-color: #e3eaf2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .qualification-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .qualification-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .qualification-card ul {
+            margin: 10px 0 0;
+            padding-left: 20px;
+        }
+
+        .qualification-card ul li {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .form-heading {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            background-color: #f0f4f9;
+            font-size: 14px;
+            color: #333;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-input[type="date"] {
+            font-family: 'Poppins', sans-serif;
+            color: #666;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        /*Guarantor Details*/
+        .guarantor-card {
+            background-color: #e3eaf2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .guarantor-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .guarantor-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        /*Family Details*/
+        .family-card {
+            background-color: #e3eaf2;
+            border: 1px solid #e0e6ea;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .family-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .family-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 0;
+        }
+
+        .form-group.inline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /*Job Details*/
+        .view-job-details {
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .job-role-section,
+        .department-section-new {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .job-role-label,
+        .department-label {
+            font-size: 16px;
+            color: #666;
+            margin: 0;
+        }
+
+        .job-role-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 5px 0 0;
+        }
+
+        .department-name-new {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0 0;
+        }
+
+        .job-description-section-new {
+            margin-top: 30px;
+        }
+
+        .job-description-heading {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .responsibilities-intro {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .responsibilities-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .responsibilities-list li {
+            padding-left: 1.5em;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .responsibilities-list li::before {
+            content: '•';
+            color: #000;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .view-documents-button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+        }
+
+        .documents-section {
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+
+        .documents-heading {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .document-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f8f9fc;
+            border: 1px solid #e0e6ed;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .pdf-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .document-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            word-wrap: break-word;
+        }
+
+        /* Container for centering the button */
+        .download-button-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .download-button {
+            background-color: #2e3b6f;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .download-button:hover {
+            background-color: #25305a;
+        }
+
+        .details-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 5px;
+            text-align: center;
+            /* Ensure label is centered */
+        }
+
+        .details-value {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            text-align: center;
+            /* Ensure value is centered */
+        }
+
+        .document-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .upload-button,
+        .view-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .upload-button {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        .upload-button:hover {
+            background-color: #218838;
+        }
+
+        .view-button {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+
+        .view-button:hover {
+            background-color: #138496;
+        }
+
+        /* Styles for the document upload section */
+        #upload-documents-page {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-heading {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .document-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .document-label {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .upload-button {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .yellow-button {
+            background-color: #ffc107;
+            color: #fff;
+            border: none;
+        }
+
+        .yellow-button:hover {
+            background-color: #e0a800;
+        }
+
+        .upload-all-button {
+            background-color: #3f51b5;
+            color: #fff;
+            width: 200px;
+            margin-top: 30px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .upload-all-button:hover {
+            background-color: #303f9f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="menu-icon"><i class="fas fa-bars"></i></div>
+
+        <div class="search-bar">
+            <div class="search-dropdown">
+                <select>
+                    <option>All Candidates</option>
+                </select>
+            </div>
+            <div class="search-input-container">
+                <input type="text" placeholder="Search...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-icons">
+            <i class="fas fa-bell"></i>
+            <i class="fas fa-wrench"></i>
+            <i class="fas fa-envelope"></i>
+            <i class="fas fa-user-circle"></i>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            Employee Mgmt / Employee Profile / JohnDoe
+        </div>
+        <div class="main-content">
+            <div class="content-wrapper">
+                <aside class="sidebar">
+                    <a href="#" class="sidebar-link active" data-target="personal-details">Personal Details</a>
+                    <a href="#" class="sidebar-link" data-target="contact-details">Contact Details</a>
+                    <a href="#" class="sidebar-link" data-target="next-of-kin">Next of kin Details</a>
+                    <a href="#" class="sidebar-link" data-target="education">Education Qualifications</a>
+                    <a href="#" class="sidebar-link" data-target="guarantor">Guarantor Details</a>
+                    <a href="#" class="sidebar-link" data-target="family">Family Details</a>
+                    <a href="#" class="sidebar-link" data-target="job">Job Details</a>
+                    <a href="#" class="sidebar-link" data-target="financial">Financial Details</a>
+                </aside>
+
+                <div id="content-display" class="content-section-container">
+                    <section id="personal-details" class="content-section active">
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <img src="avatar.jpg" alt="Biruk Dawit">
+                                <div class="edit-icon-wrapper">
+                                    <i class="fas fa-pen edit-icon"></i>
+                                    <span>Edit</span>
+                                </div>
+                            </div>
+
+                            <div class="profile-details">
+                                <div class="detail-group">
+                                    <span class="label">Employee Name</span>
+                                    <span class="value">Biruk Dawit</span>
+                                </div>
+                                <div class="detail-group">
+                                    <span class="label">Department</span>
+                                    <span class="value">Design & Marketing</span>
+                                </div>
+                                <div class="job-info-row">
+                                    <div class="detail-group">
+                                        <span class="label">Job Title</span>
+                                        <span class="value">UI / UX Designer</span>
+                                    </div>
+                                    <div class="detail-group">
+                                        <span class="label">Job Category</span>
+                                        <span class="value">Full time</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="contact-details" class="content-section">
+                        <div class="content-wrapper">
+
+                            <section class="form-section">
+                                <div class="form-field-group">
+                                    <div class="form-field">
+                                        <label>Phone Number 1</label>
+                                        <input type="text" placeholder="Phone Number 1">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Phone Number 2</label>
+                                        <input type="text" placeholder="Phone Number 2">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>E-mail Address</label>
+                                    <input type="email" value="johndoe@gmail.com">
+                                </div>
+
+                                <div class="form-field">
+                                    <label>City of residence</label>
+                                    <input type="text" placeholder="Phone Number 1">
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Residential Address</label>
+                                    <input type="text" value="Alembank, Addia ababa">
+                                </div>
+
+                                <button class="update-button">Update</button>
+                            </section>
+                        </div>
+                    </section>
+
+                    <section id="next-of-kin" class="content-section">
+                        <div class="content-wrapper">
+                            <section class="form-section">
+                                <div class="form-field-group">
+                                    <div class="form-field">
+                                        <label>Next of kin name</label>
+                                        <input type="text" value="Samson Dawit">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Job / Occupation</label>
+                                        <input type="text" value="IT Manager">
+                                    </div>
+                                </div>
+
+                                <div class="form-field-group">
+                                    <div class="form-field">
+                                        <label>Phone Number</label>
+                                        <input type="text" value="099332212">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Relationship</label>
+                                        <select>
+                                            <option>Relative</option>
+                                            <option>Spouse</option>
+                                            <option>Parent</option>
+                                            <option>Sibling</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Residential Address</label>
+                                    <input type="text" value="Alembank, Addia ababa">
+                                </div>
+
+                                <button class="update-button">Update</button>
+                            </section>
+                        </div>
+                    </section>
+
+                    <section id="education" class="content-section">
+                        <h3>Academic Records</h3>
+                        <div class="qualification-card">
+                            <h4>Jimma University</h4>
+                            <p>B.Sc in Computer Science. May 2014 - May 2018</p>
+                        </div>
+                        <div class="qualification-card">
+                            <h4>Cathederal school</h4>
+                            <p>sep 2008 - June 2012</p>
+                        </div>
+
+                        <h3>Professional Qualifications</h3>
+                        <div class="qualification-card">
+                            <h4>CCNA Certification</h4>
+                            <p>at Addis Ababa University. May 2019 - September 2021</p>
+                        </div>
+                        <div class="qualification-card">
+                            <h4>Google UI / UX Certification</h4>
+                            <p>September 2021 - September 2022</p>
+                        </div>
+                        <div class="qualification-card">
+                            <h4>Web Developer</h4>
+                            <p>at EAI, May 2019 - September 2021</p>
+                            <ul>
+                                <li>Collaborated with teammates to deliver valuable features meeting business and
+                                    customer
+                                    needs.</li>
+                            </ul>
+                        </div>
+
+                        <h2 class="form-heading">Academic Records / Academic Details</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="institution">Name of Institution</label>
+                                <input type="text" id="institution" name="institution" class="form-input"
+                                    value="Jimma university">
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <input type="text" id="department" name="department" class="form-input"
+                                    value="Computer Dept">
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <div class="date-input-wrapper">
+                                    <select id="course" name="course" class="form-select">
+                                        <option value="Computer Science">Computer Science</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" name="location" class="form-input"
+                                    value="Jimma, Ethiopia">
+                            </div>
+                            <div class="form-group">
+                                <label for="startDate">Start Date</label>
+                                <div class="date-input-wrapper">
+                                    <input type="text" id="startDate" name="startDate" class="form-input"
+                                        value="01/01/1998">
+                                    <span class="material-icons calendar-icon">calendar_today</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate">End Date</label>
+                                <div class="date-input-wrapper">
+                                    <input type="text" id="endDate" name="endDate" class="form-input"
+                                        value="01/01/2019">
+                                    <span class="material-icons calendar-icon">calendar_today</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group description-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description" class="form-textarea" rows="7">
+• Gathering and evaluating product requirements, in collaboration with product managers and the developers
+• Illustrating design ideas using storyboards, process flows, and sitemaps.
+• Designing graphic user interface pages and elements, like menus, tabs, and widgets
+• Design wireframes, mockups, storyboards, and fully interactive prototype design</textarea>
+                        </div>
+
+                        <button class="update-button">Update</button>
+                    </section>
+
+
+                    <section id="guarantor" class="content-section">
+                        <h3>Guarantor Details</h3>
+                        <div class="guarantor-card">
+                            <h4>MR Natnael Dawit</h4>
+                            <p>Human resource, Abysinia bank - 090 500 500 6000</p>
+                        </div>
+                        <div class="guarantor-card">
+                            <h4>MR Natnael Dawit</h4>
+                            <p>Accountant, Abysinia bank - 090 500 500 6000</p>
+                        </div>
+
+                        <div class="form-section">
+                            <h2 class="form-heading">View Guarantor Details</h2>
+                            <form>
+                                <div class="form-group">
+                                    <label for="guarantor-name">Guarantor's Name</label>
+                                    <input type="text" id="guarantor-name" class="form-input" value="Birhanu alemu"
+                                        readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="occupation">Job title / Occupation</label>
+                                    <input type="text" id="occupation" class="form-input" value="Accountant" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone-no">Phone No</label>
+                                    <input type="tel" id="phone-no" class="form-input" value="09345545455" readonly>
+                                </div>
+                                <button type="submit" class="update-button">Update</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section id="family" class="content-section">
+                        <h3>Family Details</h3>
+                        <div class="family-card">
+                            <h4>MR Natnael Dawit</h4>
+                            <p>Relationship: Brother | Phone No: 090 32398888</p>
+                            <p>Address: Djiboutri street, Addis Ababa</p>
+                        </div>
+                        <div class="family-card">
+                            <h4>MR Natnael Dawit</h4>
+                            <p>Relationship: Brother | Phone No: 090 32398888</p>
+                            <p>Address: Djiboutri street, Addis Ababa</p>
+                        </div>
+
+                        <div class="form-section">
+                            <h2 class="form-heading">View Family Details</h2>
+                            <form>
+                                <div class="form-group">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name" class="form-input" value="Natnael dawit" readonly>
+                                </div>
+                                <div class="form-group inline">
+                                    <div>
+                                        <label for="relationship">Relationship</label>
+                                        <input type="text" id="relationship" class="form-input" value="Brother"
+                                            readonly>
+                                    </div>
+                                    <div>
+                                        <label for="phone-no">Phone No</label>
+                                        <input type="tel" id="phone-no" class="form-input" value="0993234567" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Address</label>
+                                    <input type="text" id="address" class="form-input"
+                                        value="Djibouti street ,Addis Ababa" readonly>
+                                </div>
+                                <button type="submit" class="update-button">Update</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section id="job" class="content-section">
+                        <p class="view-job-details">View Job Details</p>
+
+                        <div class="job-role-section">
+                            <h3 class="job-role-label">Job Role</h3>
+                            <h1 class="job-role-title">UI UX Designer</h1>
+                        </div>
+
+                        <div class="department-section-new">
+                            <h3 class="department-label">Department</h3>
+                            <h2 class="department-name-new">Design & Marketing</h2>
+                        </div>
+
+                        <div class="job-description-section-new">
+                            <h3 class="job-description-heading">Job Description</h3>
+                            <p class="responsibilities-intro">Your responsibilities will include:</p>
+                            <ul class="responsibilities-list">
+                                <li>Creating user-centered designs by understanding business requirements, and user
+                                    feedback</li>
+                                <li>Creating user flows, wireframes, prototypes and mockups</li>
+                                <li>Translating requirements into style guides, design systems, design patterns and
+                                    attractive user interfaces</li>
+                                <li>Designing UI elements such as input controls, navigational components and
+                                    informational components</li>
+                                <li>Creating original graphic designs (e.g. images, sketches and tables)</li>
+                                <li>Identifying and troubleshooting UX problems (e.g. responsiveness)</li>
+                                <li>Collaborating effectively with product, engineering, and management teams</li>
+                                <li>Incorporating customer feedback, usage metrics, and usability findings into design
+                                    in order to enhance user experience</li>
+                            </ul>
+                        </div>
+
+                        <button class="view-documents-button">View Documents</button>
+                    </section>
+
+                    <section id="documents" class="content-section">
+                        <div class="documents-section">
+                            <h2 class="documents-heading">Job Details / View Documents</h2>
+                            <div class="document-grid">
+                                <div class="document-card">
+                                    <img src="https://www.svgrepo.com/show/365516/pdf.svg" alt="PDF Icon"
+                                        class="pdf-icon">
+                                    <span class="document-title">Signed Offer Letter.pdf</span>
+                                </div>
+                                <div class="document-card">
+                                    <img src="https://www.svgrepo.com/show/365516/pdf.svg" alt="PDF Icon"
+                                        class="pdf-icon">
+                                    <span class="document-title">Birth Certificate.pdf</span>
+                                </div>
+                                <div class="document-card">
+                                    <img src="https://www.svgrepo.com/show/365516/pdf.svg" alt="PDF Icon"
+                                        class="pdf-icon">
+                                    <span class="document-title">Guarantor's Form.pdf</span>
+                                </div>
+                                <div class="document-card">
+                                    <img src="https://www.svgrepo.com/show/365516/pdf.svg" alt="PDF Icon"
+                                        class="pdf-icon">
+                                    <span class="document-title">Degree Certificate.pdf</span>
+                                </div>
+                                <div class="document-card">
+                                    <img src="https://www.svgrepo.com/show/365516/pdf.svg" alt="PDF Icon"
+                                        class="pdf-icon">
+                                    <span class="document-title">John Doe CV.pdf</span>
+                                </div>
+                            </div>
+                            <div class="download-button-container">
+                                <button class="download-button">Download ALL (Zip)</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="financial" class="content-section">
+                        <h3>Financial Details</h3>
+                        <div class="financial-details-card">
+                            <h4>100013455451 | John Doe</h4>
+                            <p>CBE | Savings Account</p>
+                        </div>
+                        <div class="financial-details-card">
+                            <h4>100055563301 | Doe Johnn</h4>
+                            <p>Awash Bank | Savings Account</p>
+                        </div>
+
+                        <div class="form-section">
+                            <form>
+                                <div class="form-group">
+                                    <label for="bank-name">Bank Name</label>
+                                    <input type="text" id="bank-name" class="form-input" value="CBE" readonly>
+                                </div>
+                                <div class="form-group inline">
+                                    <div>
+                                        <label for="account-no">Account No</label>
+                                        <input type="text" id="account-no" class="form-input" value="100013455451"
+                                            readonly>
+                                    </div>
+                                    <div>
+                                        <label for="account-name">Account Name</label>
+                                        <input type="text" id="account-name" class="form-input" value="Natnael melaku"
+                                            readonly>
+                                    </div>
+                                </div>
+                                <br>
+                                <button type="submit" class="update-button">Update Account Details</button>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            </main>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const sidebarLinks = document.querySelectorAll('.sidebar-link');
+                const contentSections = document.querySelectorAll('.content-section');
+                const uploadButton = document.getElementById('upload-doc-btn');
+                const jobSection = document.getElementById('job');
+                const uploadPage = document.getElementById('upload-documents-page');
+                const viewDocumentsButton = document.querySelector('.view-documents-button'); // New line
+                const documentsSection = document.getElementById('documents'); // New line
+
+                sidebarLinks.forEach(link => {
+                    link.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        const targetId = link.dataset.target;
+
+                        sidebarLinks.forEach(item => item.classList.remove('active'));
+                        link.classList.add('active');
+
+                        contentSections.forEach(section => section.classList.remove('active'));
+                        document.getElementById(targetId).classList.add('active');
+                    });
+                });
+
+                if (uploadButton && jobSection && uploadPage) {
+                    uploadButton.addEventListener('click', () => {
+                        jobSection.classList.remove('active');
+                        uploadPage.classList.add('active');
+                    });
+                }
+
+                // New code to handle "View Documents" button click
+                if (viewDocumentsButton && jobSection && documentsSection) {
+                    viewDocumentsButton.addEventListener('click', () => {
+                        jobSection.classList.remove('active');
+                        documentsSection.classList.add('active');
+                    });
+                }
+            });
+
+        </script>
+</body>
+
+</html>
